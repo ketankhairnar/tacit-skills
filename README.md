@@ -125,6 +125,53 @@ the command. Get an artifact you can forward.
 
 ---
 
+## Use with other AI agents (Codex CLI, OpenCode, generic chat)
+
+The skills are pure prompts — no tool-use, no MCP calls, no Claude Code-specific APIs. The only Claude Code-specific thing is the install location and slash-command invocation.
+
+If you use a different agent, the SKILL.md content is fully portable. Quick adaptation guides:
+
+**OpenAI Codex CLI:**
+
+Codex CLI looks for prompts in `~/.codex/prompts/`. Strip the YAML frontmatter and copy:
+
+```bash
+mkdir -p ~/.codex/prompts
+for skill in scrutiny verdict autopsy fracture tacit; do
+  curl -fsSL "https://raw.githubusercontent.com/ketankhairnar/tacit-skills/main/skills/${skill}.md" \
+    | sed '1,/^---$/d' | sed '1,/^---$/d' \
+    > ~/.codex/prompts/${skill}.md
+done
+```
+
+Then invoke with `/${skill}` in your Codex session (or `cat ~/.codex/prompts/scrutiny.md | codex` for one-shot).
+
+**OpenCode:**
+
+OpenCode supports custom slash commands at `~/.config/opencode/command/` (global) or `.opencode/command/` (per-project). The frontmatter format is similar — `description:` is required, `name:` is derived from the filename:
+
+```bash
+mkdir -p ~/.config/opencode/command
+for skill in scrutiny verdict autopsy fracture tacit; do
+  curl -fsSL "https://raw.githubusercontent.com/ketankhairnar/tacit-skills/main/skills/${skill}.md" \
+    -o ~/.config/opencode/command/${skill}.md
+done
+```
+
+Invoke with `/${skill}` in OpenCode.
+
+**Generic ChatGPT / Claude / Gemini chat:**
+
+Paste the contents of any SKILL.md as the system prompt (or as the first message in a new conversation). The skill will follow its interrogation protocol from there.
+
+**Caveats:**
+
+- Output quality is bounded by the underlying model. The skills were eval-tuned on Anthropic Opus; behavior on other models may differ — the persona discipline holds, the questioning protocol holds, but specific scoring (the 9.0+ eval bar) was measured against Opus.
+- The `/tacit` router references the four installed skills by name. If you've installed a subset (e.g., only `/scrutiny`), the router will still try to compose plans assuming the others exist. Either install all five or edit the router's registry to match what you actually have.
+- A first-class multi-target installer (`install.sh --target codex`) is signal-driven for v2. If you want it, open an issue.
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
