@@ -25,6 +25,15 @@ curl -fsSL https://tacit.sh/install.sh | bash
 Installs all five skills into `~/.claude/commands/`. Re-run the same
 command to update.
 
+The same installer also lives in this repo at [`install.sh`](install.sh) — if
+you prefer to fetch directly from GitHub instead of the website, use:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ketankhairnar/tacit-skills/main/install.sh | bash
+```
+
+Both URLs serve the same script.
+
 ### Install specific skills only
 
 ```bash
