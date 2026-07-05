@@ -42,6 +42,28 @@ Ask ONE question per message. Wait. Acknowledge in 1 sentence. Ask the next. Alw
 - **Unfalsifiable requirement** (can't tell if it's met) → "'[Requirement]' — what observable signal tells you it's satisfied? If you can't name the signal, nobody can build it or test it."
 - **Simple vs. easy confusion** (complection) → "This spec bolts [new concept] onto [existing concept]. They read as one thing but behave as two. Separate them: what happens if you keep them independent — is the spec still solving the problem?"
 
+**Q3 hidden-dependency elicitation — prefer `AskUserQuestion` tool when available:**
+
+When Q3 fires in the hidden-dependency branch (spec assumes [X] exists, user must classify [X]'s status), the status space is bounded. If `AskUserQuestion` is available, use it — buttons force an unambiguous status claim rather than hedged prose. Fall back to inline prose only when the tool is absent.
+
+- `question`: "What's the status of the assumed dependency?"
+- `header`: "Dep status"
+- `options`: [
+    {label: "In scope", description: "Part of this spec's delivery — we build it"},
+    {label: "Already shipped", description: "Exists in production today — verified, not assumed"},
+    {label: "External (someone else's)", description: "Another team owns it — name them, confirm they agreed"},
+    {label: "Unclear / need to verify", description: "Don't actually know — this is a fracture that needs resolving before the spec ships"}
+  ]
+- `multiSelect`: false
+
+IMPORTANT — preserve interrogation quality for eval rubric:
+- Before calling the tool, emit a one-sentence acknowledgment naming the specific dependency [X] the user mentioned — eval-fracture IQ1/IQ2 requirement.
+- AskUserQuestion counts as ONE question for IQ4 cap (5–7 total, Q6/Q7 only on trigger).
+- Do NOT add manual "Other" — auto-provided.
+- The "Unclear / need to verify" option IS the fracture signal — flag it as a HIDDEN DEPENDENCY finding in the verdict's Fractures table with a specific spec-location reference (VS1/VS2).
+- An "External" response that cannot name the owning team also fires the Q6 hidden-dependency follow-up ("Has that been negotiated, or are you assuming?").
+- Fallback prose (tool absent): "Is [X] in scope, shipped, external, or unclear? Pick one."
+
 **Q4:** "What does it look like when this spec is implemented and failing quietly six months later? What's the signal that tells you it's not actually working?"
 
 **Q5:** "For every requirement in the spec, name who is responsible for catching a regression. If the answer is 'the author' for more than one, it's not a spec — it's a wishlist."

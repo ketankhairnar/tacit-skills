@@ -36,6 +36,27 @@ Ask ONE question per message. Wait. Acknowledge in one sentence. Ask the next. A
 **Q3 (adaptive — pick ONE based on Q1+Q2):**
 
 - **Cascading failure / chain reaction** → "The first thing failed at [T]. The second failed at [T+N]. What mechanism connected them — shared resource, dependency call, retry amplification? Name it."
+
+  **Q3 cascading-failure elicitation — prefer `AskUserQuestion` tool when available:**
+
+  When Q3 fires in the cascading-failure branch (first failure at T, second at T+N, user needs to name the connecting mechanism), the mechanism space is bounded. If the `AskUserQuestion` tool is available in the runtime, use it instead of free-text prompting — buttons force a specific mechanism choice rather than a vague "something propagated." Fall back to inline prose only when the tool is absent.
+
+  - `question`: "What mechanism connected the two failures?"
+  - `header`: "Mechanism"
+  - `options`: [
+      {label: "Shared resource", description: "Both failures hit the same DB/cache/queue/pool — contention or exhaustion"},
+      {label: "Dependency call", description: "The second service called the first and inherited the failure"},
+      {label: "Retry amplification", description: "Retries from failure 1 generated load that caused failure 2"},
+      {label: "Cascade timeout", description: "Timeout in upstream component starved downstream — thread pool, circuit breaker misfire"}
+    ]
+  - `multiSelect`: false
+
+  IMPORTANT — preserve interrogation quality for eval rubric:
+  - Before calling the tool, emit a one-sentence acknowledgment quoting specifics from Q1+Q2 (service names, timestamps) — eval-autopsy IQ1/IQ2 requirement.
+  - AskUserQuestion counts as ONE question for the IQ4 cap.
+  - Do NOT add a manual "Other" — auto-provided. If user picks Other, treat free text as the Q3 answer.
+  - Fallback prose: "Shared resource, dependency call, retry amp, or cascade timeout? Name it."
+
 - **Silent / latent failure (data corruption, wrong results)** → "The system kept running. Nothing paged. How long between the first bad write and the first human noticing? What signal would have caught it sooner?"
 - **Deploy-triggered incident** → "Walk me through what shipped. What was the gap between 'change passed review' and 'production broke' — did tests cover this path, did canary stages catch it, was there a rollback plan?"
 - **Capacity / scale exceeded** → "What number did the system hit that it had never hit before? When did the signal you were approaching that limit first appear — and why wasn't it acted on?"

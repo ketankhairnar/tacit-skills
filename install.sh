@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tacit Skills installer — https://tacit.sh/skills
 #
-# Install all five skills:
+# Install all twelve skills:
 #   curl -fsSL https://tacit.sh/install.sh | bash
 #
 # Install specific skills only:
@@ -18,7 +18,7 @@ set -euo pipefail
 # The public URL contract (curl | bash) stays identical for end users.
 REPO_RAW="https://raw.githubusercontent.com/ketankhairnar/tacit-skills/main/skills"
 TARGET_DIR="${HOME}/.claude/commands"
-ALL_SKILLS=("scrutiny" "verdict" "autopsy" "fracture" "tacit")
+ALL_SKILLS=("tacit" "scrutiny" "verdict" "autopsy" "fracture" "foresight" "bridge" "tradeoff" "armor" "signal" "blindspot" "clarity")
 VERSION="0.1"
 
 # ===== Colors (if TTY) =====
@@ -111,6 +111,13 @@ if [ "$installed" -eq "${#SKILLS[@]}" ]; then
   say "  ${ORANGE}/verdict${RESET}  ${DIM}— decision memo${RESET}"
   say "  ${ORANGE}/autopsy${RESET}  ${DIM}— incident postmortem${RESET}"
   say "  ${ORANGE}/fracture${RESET} ${DIM}— spec stress-test${RESET}"
+  say "  ${ORANGE}/foresight${RESET}${DIM}— growth plan${RESET}"
+  say "  ${ORANGE}/bridge${RESET}   ${DIM}— technical to business translation${RESET}"
+  say "  ${ORANGE}/tradeoff${RESET} ${DIM}— build/buy or vendor decision${RESET}"
+  say "  ${ORANGE}/armor${RESET}    ${DIM}— production hardening${RESET}"
+  say "  ${ORANGE}/signal${RESET}   ${DIM}— decisions, owners, actions${RESET}"
+  say "  ${ORANGE}/blindspot${RESET}${DIM}— meta-review${RESET}"
+  say "  ${ORANGE}/clarity${RESET}  ${DIM}— anti-jargon writing audit${RESET}"
   say ""
   say "${DIM}Update later: re-run the same command.${RESET}"
   say "${DIM}Docs: https://tacit.sh/skills${RESET}"

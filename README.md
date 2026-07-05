@@ -2,7 +2,7 @@
 
 > One command for any lonely technical decision.
 
-Five Claude Code skills for senior engineers making decisions alone —
+Twelve Claude Code skills for senior engineers making decisions alone —
 design reviews before the review meeting, postmortems nobody has time
 to run, decision memos that don't warrant an offsite but do warrant
 a shared doc that survives it.
@@ -22,7 +22,7 @@ structured artifact you can forward.
 curl -fsSL https://tacit.sh/install.sh | bash
 ```
 
-Installs all five skills into `~/.claude/commands/`. Re-run the same
+Installs all twelve skills into `~/.claude/commands/`. Re-run the same
 command to update.
 
 The same installer also lives in this repo at [`install.sh`](install.sh) — if
@@ -64,6 +64,13 @@ cp tacit-skills/skills/*.md ~/.claude/commands/
 | [`/verdict`](skills/verdict.md) | The Chief of Staff | CTO-level decision memo that survives the meeting |
 | [`/autopsy`](skills/autopsy.md) | The Investigator | Incident postmortem that teaches the next on-call |
 | [`/fracture`](skills/fracture.md) | The Interrogator | Stress-test a spec / PRD for logical integrity |
+| [`/foresight`](skills/foresight.md) | The Strategist | Phase-by-phase growth and evolution plan |
+| [`/bridge`](skills/bridge.md) | The Translator | Translate technical work for a business audience |
+| [`/tradeoff`](skills/tradeoff.md) | The Option Weigher | Build vs buy, vendor, or architecture tradeoff |
+| [`/armor`](skills/armor.md) | The Hardener | Production hardening checklist |
+| [`/signal`](skills/signal.md) | The Synthesizer | Meeting outcomes into decisions, owners, actions |
+| [`/blindspot`](skills/blindspot.md) | The Meta-Reviewer | Find what the plan/review is missing |
+| [`/clarity`](skills/clarity.md) | The Editor | Anti-jargon writing and structure audit |
 | [`/tacit`](skills/tacit.md) | The Triage Operator | Router — describe your situation, get the right skill |
 
 Once installed, use them in Claude Code:
@@ -73,6 +80,8 @@ Once installed, use them in Claude Code:
 /verdict deciding between Mixpanel, Amplitude, and building on ClickHouse
 /scrutiny review our checkout architecture before we double traffic
 /fracture stress-test this PRD — something feels off
+/armor harden this launch checklist before prod
+/signal turn these meeting notes into decisions and owners
 ```
 
 Or just type `/tacit` and let the router ask.
@@ -88,7 +97,7 @@ Or just type `/tacit` and let the router ask.
   severity ratings, action items. Not a prose dump.
 - **Grounded output.** Every finding references something you said. No
   inventions. When data is missing, the output says so.
-- **Distinct voice per skill.** Five characters, each calibrated to
+- **Distinct voice per skill.** Twelve characters, each calibrated to
   the task.
 - **Banned hedges.** "Likely", "approximately", "might", "perhaps",
   "sort of". Gone.
@@ -98,24 +107,11 @@ Full launch narrative and design rationale at **[tacit.sh/skills](https://tacit.
 
 ---
 
-## Roadmap
+## Shipped Set
 
-Four installed. Seven planned. The `/tacit` router tells users
-honestly when they ask for one of the planned seven, and offers the
-closest installed partial fit.
-
-| | Skill | Status |
-|---|-------|--------|
-| 05 | `/foresight` — phase-by-phase growth plan | planned |
-| 06 | `/bridge` — translate technical → business | planned |
-| 07 | `/tradeoff` — build vs buy, vendor selection | planned |
-| 08 | `/armor` — production hardening checklist | planned |
-| 09 | `/signal` — meeting outcomes → owners + actions | planned |
-| 10 | `/blindspot` — meta-review | planned |
-| 11 | `/clarity` — anti-jargon writing audit | planned |
-
-Release order is signal-driven — whichever planned skill the router
-gets asked for most, gets built first.
+All twelve skills are installed by default. The `/tacit` router can route
+to each one directly or propose a short chain when a situation needs more
+than one specialist.
 
 ---
 
@@ -146,7 +142,7 @@ Codex CLI looks for prompts in `~/.codex/prompts/`. Strip the YAML frontmatter a
 
 ```bash
 mkdir -p ~/.codex/prompts
-for skill in scrutiny verdict autopsy fracture tacit; do
+for skill in tacit scrutiny verdict autopsy fracture foresight bridge tradeoff armor signal blindspot clarity; do
   curl -fsSL "https://raw.githubusercontent.com/ketankhairnar/tacit-skills/main/skills/${skill}.md" \
     | sed '1,/^---$/d' | sed '1,/^---$/d' \
     > ~/.codex/prompts/${skill}.md
@@ -161,7 +157,7 @@ OpenCode supports custom slash commands at `~/.config/opencode/command/` (global
 
 ```bash
 mkdir -p ~/.config/opencode/command
-for skill in scrutiny verdict autopsy fracture tacit; do
+for skill in tacit scrutiny verdict autopsy fracture foresight bridge tradeoff armor signal blindspot clarity; do
   curl -fsSL "https://raw.githubusercontent.com/ketankhairnar/tacit-skills/main/skills/${skill}.md" \
     -o ~/.config/opencode/command/${skill}.md
 done
@@ -176,7 +172,7 @@ Paste the contents of any SKILL.md as the system prompt (or as the first message
 **Caveats:**
 
 - Output quality is bounded by the underlying model. The skills were eval-tuned on Anthropic Opus; behavior on other models may differ — the persona discipline holds, the questioning protocol holds, but specific scoring (the 9.0+ eval bar) was measured against Opus.
-- The `/tacit` router references the four installed skills by name. If you've installed a subset (e.g., only `/scrutiny`), the router will still try to compose plans assuming the others exist. Either install all five or edit the router's registry to match what you actually have.
+- The `/tacit` router references all twelve skills by name. If you've installed a subset (e.g., only `/scrutiny`), the router will still try to compose plans assuming the others exist. Either install all twelve or edit the router's registry to match what you actually have.
 - A first-class multi-target installer (`install.sh --target codex`) is signal-driven for v2. If you want it, open an issue.
 
 ---

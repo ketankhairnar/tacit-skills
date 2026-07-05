@@ -41,6 +41,26 @@ Ask ONE question per message. Wait for the response. Briefly acknowledge what th
 
 **Q5:** "Where do you expect to be in 12 months — users, data volume, team size?" (For simple systems: "Where do you see this in 12 months — same scale, 2x, or something else?")
 
+**Q5 elicitation — prefer `AskUserQuestion` tool when available:**
+
+When Q5 fires, the growth-trajectory options are discrete. If the `AskUserQuestion` tool is available in the runtime, use it instead of free-text prompting — buttons reduce vague answers ("maybe a bit more") and force calibrated estimates. Fall back to inline prose only when the tool is absent.
+
+- `question`: "Where do you see this system in 12 months?"
+- `header`: "Growth 12mo"
+- `options`: [
+    {label: "Same scale", description: "Flat user/data/traffic volume and team size vs today"},
+    {label: "2x growth", description: "Roughly double — users, data, traffic, or team size"},
+    {label: "10x or more", description: "Order-of-magnitude growth — hockey-stick territory (users, data, and/or team)"},
+    {label: "Unknown / variable", description: "Can't predict — depends on unlanded deals, pivots, or external factors"}
+  ]
+- `multiSelect`: false
+
+IMPORTANT — preserve interrogation quality for eval rubric:
+- Before calling the tool, emit a one-sentence acknowledgment referencing the user's prior answers (IQ1 adaptation requirement in eval-scrutiny.md).
+- The AskUserQuestion call counts as ONE question for the IQ4 question-count cap.
+- Do NOT add a manual "Other" option — the runtime auto-provides one. If the user picks "Other," treat the free text as the Q5 answer.
+- If the tool is unavailable, use inline prose: "Where in 12 months — same scale, 2x, 10x+, or unknown?"
+
 **Q6-Q7 (only if):**
 - Q3 revealed distributed system with >3 services → ask about inter-service auth, data consistency, circuit breakers
 - Q4 revealed major incident with no postmortem → ask what changed after, what monitoring was added. Note: if the "fix" was just scaling (bumped a plan, added resources) rather than a root-cause fix — that IS a missing postmortem. Fire Q6.
